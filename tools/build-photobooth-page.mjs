@@ -3,8 +3,14 @@
  * build-photobooth-page.mjs — generates photo-booth.html.
  * Reuses the stylesheet from index.html so the page matches the site exactly.
  * Run: node tools/build-photobooth-page.mjs && node tools/add-seo-head.mjs
+ *
+ * ⚠️ DESTRUCTIVE unless --force: this template is OLDER than the live page. It has no
+ * pricing section (Benny's hand-written $100/hr · 3-hr minimum · $300-to-start block) and
+ * its brand strings are pre-2026-11-24, so overwriting photo-booth.html silently drops
+ * the pricing block and reverts the brand in title/og/twitter. Refuses to run if the
+ * existing page contains markup the template cannot reproduce.
  */
-import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ALL_CITIES } from './cities.mjs';
@@ -374,5 +380,19 @@ faqs.forEach(function (f) {
 </html>
 `;
 
-writeFileSync(join(ROOT, 'photo-booth.html'), html);
+const OUT = join(ROOT, 'photo-booth.html');
+const FORCE = process.argv.includes('--force');
+
+/* Hard guard. The template in this file is behind the live page: it still carries the
+ * pre-2026-11-24 brand strings and it does NOT contain the "Pricing" nav link or the
+ * footer "Wedding Planning Form" link, so a regeneration deletes both and reverts the
+ * brand in title/og/twitter/footer. Refuse rather than silently downgrade the page. */
+if (!FORCE) {
+  console.error('REFUSING to write photo-booth.html — this template is stale vs the live page.');
+  console.error('Known drift: brand strings (pre 2026-11-24), missing nav "Pricing" link, missing footer "Wedding Planning Form" link.');
+  console.error('Bring the template up to date first, then rerun. Override with --force only if you mean it.');
+  process.exit(1);
+}
+
+writeFileSync(OUT, html);
 console.log(`photo-booth.html written — ${shots.length} gallery photos`);

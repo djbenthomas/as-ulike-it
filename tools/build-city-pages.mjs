@@ -90,8 +90,8 @@ for (const c of NEW_CITIES) {
   };
 
   // <head>
-  replaceOnce('<title>Wedding DJ in Gallatin, TN | AS·U·LIKE·IT Entertainment</title>',
-    `<title>Wedding DJ in ${c.name}, TN | AS·U·LIKE·IT Entertainment</title>`, 'title');
+  replaceOnce('<title>Wedding DJ in Gallatin, TN | As You Like It Disc Jockey and Photo Booth</title>',
+    `<title>Wedding DJ in ${c.name}, TN | As You Like It Disc Jockey and Photo Booth</title>`, 'title');
   replaceOnce('content="Gallatin\'s trusted wedding DJ — 15+ years, 900+ events. MC, custom playlists, lighting &amp; photo booth. DJ Ben Thomas serves Gallatin, Hendersonville, Sumner County &amp; all of Middle Tennessee."',
     `content="${c.desc}"`, 'meta description');
 
@@ -130,10 +130,18 @@ for (const file of pages) {
   let html = read(file);
   const before = html;
 
-  // 1. Footer service-area link row
-  const linkRow = /<div style="margin: 0 0 8px;">.*?<\/div>/;
-  if (linkRow.test(html)) {
-    html = html.replace(linkRow, footerLinks()[0]);
+  // 1. Footer service-area link row.
+  //    Must be identified by a city link INSIDE the row: other footer rows share the
+  //    same margin style (e.g. the "Wedding Planning Form" line), and the old loose
+  //    regex ate that link on wedding-dj-timeline.html.
+  const cityRow = /^([ \t]*)<div style="margin: 0 0 8px;">[^\n]*wedding-dj-hendersonville-tn\.html[^\n]*<\/div>[ \t]*$/m;
+  const planningRow = /^([ \t]*)<div style="margin: 0 0 8px;">[^\n]*dj-planning-form\.html[^\n]*<\/div>[ \t]*$/m;
+  if (cityRow.test(html)) {
+    html = html.replace(cityRow, (m, ind) => ind + footerLinks()[0]);
+  } else if (planningRow.test(html)) {
+    // No city row yet (wedding-dj-timeline.html): add one above the planning-form link.
+    html = html.replace(planningRow, (m, ind) => `${ind}${footerLinks()[0]}\n${m}`);
+    report.push(`  + ${file}: added footer service-area row`);
   } else {
     report.push(`  ! ${file}: no footer link row found`);
   }

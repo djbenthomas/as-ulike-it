@@ -21,7 +21,7 @@ const argHost = process.argv.indexOf('--host');
 const HOST = (argHost > -1 ? process.argv[argHost + 1]
   : 'https://as-ulikeit.com/').replace(/\/?$/, '/');
 
-const BRAND = 'AS·U·LIKE·IT Entertainment';
+const BRAND = 'As You Like It Disc Jockey and Photo Booth';
 const PHONE = '+1-661-533-0100';
 const EMAIL = 'djbenthomas@gmail.com';
 const CITY = 'Hendersonville';
@@ -203,6 +203,16 @@ function pageMeta(html, file) {
 /* Pages published at an extensionless address (GitHub Pages serves foo.html at /foo). */
 const CLEAN_URL_PAGES = new Set(['christmas-office-parties.html', 'christmas-story-builder.html']);
 
+/* Pages whose social title is deliberately shorter than <title> (long titles get
+ * clipped in shares). Hand-set on 2026-11-24 with the brand rename; listed here so
+ * a regeneration keeps them instead of re-expanding to the full <title>. */
+const OG_TITLE = {
+  'christmas-office-parties.html': 'Christmas Murder Mystery Office Parties in Nashville | As You Like It',
+  'christmas-story-builder.html': 'Christmas Story Builder | Personalized Left-Right Game | As You Like It',
+  'pricing.html': 'Wedding DJ Pricing Hendersonville TN | $950 & $600 Packages | AS·U·LIKE·IT',
+  'wedding-dj-timeline.html': 'Wedding DJ Timeline: When to Book &amp; What to Decide | AS·U·LIKE·IT',
+};
+
 function pageUrl(file) {
   if (file === 'index.html') return HOST;
   if (CLEAN_URL_PAGES.has(file)) return HOST + file.replace(/\.html$/, '');
@@ -211,6 +221,7 @@ function pageUrl(file) {
 
 function headBlock({ title, desc, file, image, graph, keywords }) {
   const url = pageUrl(file);
+  const ogTitle = OG_TITLE[file] || title;
   const img = HOST + (image || 'assets/canva-hero.jpg');
   const L = [];
   L.push(MARK_START);
@@ -229,12 +240,12 @@ function headBlock({ title, desc, file, image, graph, keywords }) {
   L.push(`<meta property="og:locale" content="en_US">`);
   L.push(`<meta property="og:type" content="website">`);
   L.push(`<meta property="og:url" content="${url}">`);
-  L.push(`<meta property="og:title" content="${title}">`);
+  L.push(`<meta property="og:title" content="${ogTitle}">`);
   L.push(`<meta property="og:description" content="${desc}">`);
   L.push(`<meta property="og:image" content="${img}">`);
   L.push(`<meta property="og:image:alt" content="${BRAND} — wedding DJ and photo booth in ${CITY}, TN">`);
   L.push(`<meta name="twitter:card" content="summary_large_image">`);
-  L.push(`<meta name="twitter:title" content="${title}">`);
+  L.push(`<meta name="twitter:title" content="${ogTitle}">`);
   L.push(`<meta name="twitter:description" content="${desc}">`);
   L.push(`<meta name="twitter:image" content="${img}">`);
   L.push(`<script type="application/ld+json">`);
@@ -418,26 +429,42 @@ const pages = readdirSync(ROOT).filter((f) =>
   (f === 'index.html' || f.endsWith('.html')) && f !== 'index-offline.html' && !NOT_A_PAGE.test(f));
 const results = [];
 
+/* Pages marked noindex are utility/print pages (the DJ planning forms). They are
+   deliberately kept out of the index, so they get no SEO head: generating one would
+   strip their robots tag and rewrite it to "index, follow". Skip them. */
+const NOINDEX = /<meta\s+name="robots"\s+content="noindex"/i;
+
+/* NOT_A_PAGE-style exclusion: the Velvet Claw page is a different act (Bailey Cody),
+ * so it must not inherit this business's canonical/og/JSON-LD graph. Needs its own
+ * head written by hand if we ever want one. */
+const EXCLUDE_FROM_GENERATION = new Set(['velvet-claw.html']);
+
 for (const file of pages) {
   const raw = readFileSync(join(ROOT, file), 'utf8');
+  if (NOINDEX.test(raw) || EXCLUDE_FROM_GENERATION.has(file)) {
+    results.push({ file, changed: false, skipped: true }); continue;
+  }
   const stripped = stripLegacyMeta(stripBlock(raw, file));
   const { title, desc } = pageMeta(stripped, file);
+  /* graph + head both use the (possibly shortened) social title, matching what 14b4086 shipped */
+  const nodeTitle = OG_TITLE[file] || title;
   const block = headBlock({
     title,
     desc,
     file,
     image: SITE_IMAGE[file],
-    graph: pageGraph(file, title),
+    graph: pageGraph(file, nodeTitle),
     keywords: keywordsFor(file),
   });
   const headAt = stripped.indexOf('</head>');
   if (headAt === -1) throw new Error(`${file}: no </head>`);
   const out = stripped.slice(0, headAt) + block + '\n' + stripped.slice(headAt);
   if (out !== raw) writeFileSync(join(ROOT, file), out);
-  results.push({ file, changed: out !== raw, keywords: keywordsFor(file).length, nodes: pageGraph(file, title).length });
+  results.push({ file, changed: out !== raw, keywords: keywordsFor(file).length, nodes: pageGraph(file, nodeTitle).length });
 }
 
 for (const r of results) {
+  if (r.skipped) { console.log(`skip ${r.file.padEnd(36)} excluded (noindex / other act)`); continue; }
   console.log(`${r.changed ? 'ok  ' : 'same'} ${r.file.padEnd(36)} ${String(r.keywords).padStart(2)} keywords  ${r.nodes} schema nodes`);
 }
 console.log(`${results.length} pages | host: ${HOST}`);
