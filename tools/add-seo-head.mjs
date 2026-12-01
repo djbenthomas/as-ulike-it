@@ -37,7 +37,7 @@ const BIZ = {
   geo: { '@type': 'GeoCoordinates', latitude: 36.3048, longitude: -86.62 },
   image: HOST + 'assets/canva-hero.jpg',
   logo: HOST + 'assets/canva-logo.png',
-  priceRange: '$$',
+  priceRange: '$600-$950 DJ packages; photo booth from $300',
   currenciesAccepted: 'USD',
   paymentAccepted: 'Cash, Check, Credit Card',
   areaServed: [...ALL_CITIES.map((c) => c.name), 'Middle Tennessee'].map((n) => ({ '@type': 'City', name: n })),
