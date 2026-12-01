@@ -118,10 +118,28 @@
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://as-ulikeit.com/velvet-claw.html</loc>
+    <loc>https://as-ulikeit.com/djs.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.90</priority>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://as-ulikeit.com/dj-ben-thomas.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://as-ulikeit.com/dj-jed.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.40</priority>
+  </url>
+  <url>
+    <loc>https://as-ulikeit.com/dj-luis.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.40</priority>
   </url>
   <url>
     <loc>https://as-ulikeit.com/christmas-office-parties</loc>
