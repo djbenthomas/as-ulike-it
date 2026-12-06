@@ -35,6 +35,26 @@ const BIZ = {
   email: EMAIL,
   address: { '@type': 'PostalAddress', addressLocality: CITY, addressRegion: 'TN', addressCountry: 'US' },
   geo: { '@type': 'GeoCoordinates', latitude: 36.3048, longitude: -86.62 },
+  url: HOST,
+  /* Entity glue: "DJ Ben Thomas" is the name people search and the name
+   * directories list, while the site/GBP entity is "As You Like It ...".
+   * Same @id on founder + employee merges them into one person node, and
+   * alternateName maps the nickname onto it so AI Overviews / Knowledge
+   * Graph can attribute the name to this site. */
+  founder: {
+    '@type': 'Person',
+    '@id': HOST + '#ben-thomas',
+    name: 'Ben Thomas',
+    alternateName: 'DJ Ben Thomas',
+    jobTitle: 'Owner, DJ & MC',
+  },
+  employee: {
+    '@type': 'Person',
+    '@id': HOST + '#ben-thomas',
+    name: 'Ben Thomas',
+    alternateName: 'DJ Ben Thomas',
+    jobTitle: 'Owner, DJ & MC',
+  },
   image: HOST + 'assets/canva-hero.jpg',
   logo: HOST + 'assets/canva-logo.png',
   priceRange: '$600-$950 DJ packages; photo booth from $300',
