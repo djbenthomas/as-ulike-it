@@ -15,6 +15,9 @@ const pages = readdirSync(ROOT).filter((f) => f.endsWith('.html') && !NOT_A_PAGE
 const SITEMAP = readFileSync(join(ROOT, 'sitemap.xml'), 'utf8');
 const SITE = (SITEMAP.match(/<loc>(.*?)<\/loc>/) || [])[1] || 'https://djbenthomas.github.io/as-ulike-it/';
 const titles = new Map(), descs = new Map();
+// Pages carrying <meta name="robots" content="noindex"> must NOT be listed in sitemap.xml
+// (Google's rule). They are still validated for structure, but exempt from the sitemap test.
+const noindex = new Set();
 let fail = 0;
 const bad = (m) => { console.log('✗ ' + m); fail++; };
 
@@ -62,11 +65,13 @@ for (const f of pages) {
   if (!h.trimEnd().endsWith('</html>')) bad(`${f}: truncated file`);
   if (h.includes('serve Gallatin, Goodlettsville, Sumner County, Nashville')) bad(`${f}: stale FAQ copy`);
   if (!h.includes('photo-booth.html')) bad(`${f}: no link to photo-booth.html`);
+  if (/<meta name="robots" content="[^"]*noindex/i.test(h)) noindex.add(f);
 }
 
 // sitemap ↔ disk
 const locs = [...SITEMAP.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
 for (const f of pages) {
+  if (noindex.has(f)) continue;
   const url = `${SITE}${f === 'index.html' ? '' : f}`;
   if (!locs.includes(url) && !locs.includes(url.replace(/\.html$/, ''))) bad(`sitemap: missing ${f}`);
 }

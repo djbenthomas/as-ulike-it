@@ -17,6 +17,12 @@ const rows = [
   { loc: HOST + 'dj-ben-thomas.html', priority: '0.85' },
   { loc: HOST + 'dj-jed.html', priority: '0.40' },
   { loc: HOST + 'dj-luis.html', priority: '0.40' },
+  // Real content pages that were missing from the sitemap until 2026-12-06.
+  // All three are indexable (no noindex tag) and carry their own copy — pricing in
+  // particular is the page that answers "how much," which is the query we lose on.
+  { loc: HOST + 'pricing.html', priority: '0.90' },
+  { loc: HOST + 'wedding-dj-timeline.html', priority: '0.55' },
+  { loc: HOST + 'preferred-vendors.html', priority: '0.50' },
   // Seasonal / campaign pages. Extensionless to match their canonical URL.
   { loc: HOST + 'christmas-office-parties', priority: '0.95' },
   { loc: HOST + 'christmas-story-builder', priority: '0.85' },
