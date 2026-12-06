@@ -23,6 +23,8 @@ const rows = [
   { loc: HOST + 'pricing.html', priority: '0.90' },
   { loc: HOST + 'wedding-dj-timeline.html', priority: '0.55' },
   { loc: HOST + 'preferred-vendors.html', priority: '0.50' },
+  // Unofficial local business directory — link magnet and local-relevance play.
+  { loc: HOST + 'hendersonville.html', priority: '0.80' },
   // Seasonal / campaign pages. Extensionless to match their canonical URL.
   { loc: HOST + 'christmas-office-parties', priority: '0.95' },
   { loc: HOST + 'christmas-story-builder', priority: '0.85' },
