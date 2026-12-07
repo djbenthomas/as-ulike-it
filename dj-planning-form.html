@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#141414"><title>Wedding Reception Planning Form | As You Like It DJ &amp; Photo Booth</title><meta name="robots" content="noindex">
+<meta name="theme-color" content="#141414"><title>Wedding Reception Planning Form | AS·U·LIKE·IT</title><meta name="robots" content="noindex">
 <style>
 :root{--ink:#1c1c1c;--soft:#6d6d6d;--line:#ded9d0;--bg:#faf8f4;--card:#fff;--gold:#96762f;--goldsoft:#f3ecdb;--dark:#141414;--ok:#1f7a4d}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -58,10 +58,10 @@ textarea.out{min-height:240px;font-family:ui-monospace,Menlo,monospace;font-size
 </style></head>
 <body>
 <header><div class="wrap">
-  <div class="brand">As You Like It Disc Jockey and Photo Booth</div>
+  <div class="brand">AS·U·LIKE·IT Entertainment</div>
   <h1>Wedding Reception Planning Form</h1>
   <p class="sub">Wedding &amp;nbsp;·&amp;nbsp; Date: ____________</p>
-  <div class="note">Fill this out whenever you have a few minutes - everything is a tap or a short blank. It saves as you go, so you can come back to it any time. Finish at the bottom and send it back to Ben.</div>
+  <div class="note">Fill this out whenever you have a few minutes - everything is a tap or a short blank, and nothing is required. Leave anything blank you are not sure about. It saves as you go, so you can come back and change answers any time - even after you send it.</div>
 </div></header>
 <main class="wrap" id="app"></main>
 <div class="closing"><b>Ben has a copy of this.</b><p>Thank you for filling it out.</p></div>
@@ -70,9 +70,9 @@ textarea.out{min-height:240px;font-family:ui-monospace,Menlo,monospace;font-size
   <button class="btn gold" id="fin">Finish</button>
 </div></div>
 <div class="veil" id="veil"><div class="sheet">
-  <span class="pill">Ready to send</span>
+  <span class="pill" id="vp">Ready to send</span>
   <h3 style="margin-top:10px">Your answers</h3>
-  <p class="m">Tap <b>Send to Ben</b> and you're done. You can also copy it or save a copy for yourself.</p>
+  <p class="m" id="vm">Tap <b>Send to Ben</b> and you're done. Nothing has to be filled in - blanks are fine. You can also copy it or save a copy for yourself.</p>
   <div class="stack">
     <div class="status" id="ds" style="display:none"></div>
     <button class="btn dark wide" id="send">Send to Ben</button>
@@ -100,6 +100,21 @@ var CFG = {"name":"Wedding Reception","type":"Wedding","dateText":"Date: _______
 var KEY = '***' + CFG.code;
 var DATA = {};
 try { DATA = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e){ DATA = {}; }
+var META = {sent:0, lastSent:0};
+try { META = JSON.parse(localStorage.getItem(KEY + ':meta') || '{}') || {}; } catch(e){ META = {sent:0, lastSent:0}; }
+META.sent = META.sent || 0; META.lastSent = META.lastSent || 0;
+function saveMeta(){ try{ localStorage.setItem(KEY + ':meta', JSON.stringify(META)); }catch(e){} }
+function sentWhen(){ return META.lastSent ? new Date(META.lastSent).toLocaleString() : 'earlier'; }
+function sentLabels(){
+  var fin = $('#fin'); if(fin) fin.textContent = META.sent ? 'Update' : 'Finish';
+  var sb = $('#send'); if(sb) sb.textContent = META.sent ? 'Send updated answers' : 'Send to Ben';
+  var vp = $('#vp'), vm = $('#vm');
+  if(vp) vp.textContent = META.sent ? ('Update ' + (META.sent + 1)) : 'Ready to send';
+  if(vm) vm.innerHTML = META.sent
+    ? ('<b>You sent this on ' + esc(sentWhen()) + '.</b> Change anything you like and send again - the newest copy is the one Ben uses. Blanks are fine.')
+    : 'Tap <b>Send to Ben</b> and you\'re done. Nothing has to be filled in - blanks are fine. You can also copy it or save a copy for yourself.';
+  var bk = $('#close'); if(bk) bk.textContent = META.sent ? 'Change my answers' : 'Back to the form';
+}
 function $(s){return document.querySelector(s);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 
@@ -147,8 +162,9 @@ function refresh(){
     el.classList.toggle('filled', !!(el.value && el.value.trim()));
   });
   var pct = Math.min(100, Math.round(done/total*100));
-  $('#pt').textContent = done+' of '+total+' answered';
+  $('#pt').textContent = (META.sent ? 'Sent \u2713 \u00b7 ' : '') + done+' of '+total+' answered';
   $('#pf').style.width = pct+'%';
+  sentLabels();
 }
 document.querySelectorAll('input[data-id],textarea[data-id]').forEach(function(el){
   el.addEventListener('input', function(){
@@ -176,6 +192,7 @@ function summary(){
   var out=['AS\u00b7U\u00b7LIKE\u00b7IT \u2014 PLANNING FORM'];
   out.push(CFG.name+' \u00b7 '+CFG.type+' \u00b7 '+CFG.dateText);
   out.push('Code: '+CFG.code+'   Sent: '+new Date().toLocaleString());
+  if(META.sent > 0) out.push('Revision: update '+(META.sent + 1)+' - replaces the earlier submission');
   out.push('');
   SCHEMA.forEach(function(sec){
     var rows=[];
@@ -193,31 +210,34 @@ function summary(){
   return out.join('\n');
 }
 function status(state,msg){ var el=$('#ds'); if(!el)return; el.style.display=''; el.className='status '+state; el.textContent=msg; }
-function deliver(text){
+function deliver(text, rev){
   var ctrl = ('AbortController' in window)? new AbortController():null;
   var t = ctrl? setTimeout(function(){ctrl.abort();},1800):null;
   fetch('http://127.0.0.1:8787/submit',{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({code:CFG.code,name:CFG.name,text:text}),signal:ctrl?ctrl.signal:undefined})
+    body:JSON.stringify({code:CFG.code,name:CFG.name,text:text,revision:rev||1}),signal:ctrl?ctrl.signal:undefined})
   .then(function(r){ if(t)clearTimeout(t); if(r.ok) status('ok','Saved straight to Ben\u2019s Desktop \u2713'); else status('bad','Tap Copy or Save below, then text it to Ben.'); })
   .catch(function(){ if(t)clearTimeout(t); status('bad','Tap Copy or Save below, then text it to Ben.'); });
 }
 $('#fin').addEventListener('click', function(){
+  sentLabels();
   var text=summary(); $('#out').value=text; $('#veil').classList.add('on');
 });
 $('#send').addEventListener('click', function(){
   var text=$('#out').value || summary();
   $('#out').value=text;
-  $('#fs_subject').value='Planning form \u2014 '+CFG.name;
+  var rev = META.sent + 1;
+  $('#fs_subject').value='Planning form \u2014 '+CFG.name+(rev>1 ? ' (update '+rev+')' : '');
   $('#fs_name').value=CFG.name;
   $('#fs_event').value=CFG.type+' \u00b7 '+CFG.dateText+' \u00b7 '+CFG.code;
   $('#fs_answers').value=text;
   try{
-    var raw={client:CFG, answers:DATA};
+    var raw={client:CFG, answers:DATA, revision:rev, submitted:new Date().toISOString()};
     $('#fs_json').value=JSON.stringify(raw);
   }catch(e){}
   try{ $('#fsform').submit(); }catch(e){}
-  status('ok','Sent to Ben \u2713  You can close this page now.');
-  deliver(text);
+  META.sent = rev; META.lastSent = Date.now(); saveMeta(); sentLabels();
+  status('ok',(rev>1 ? 'Update '+rev+' sent to Ben \u2713' : 'Sent to Ben \u2713')+'  You can close this page - or change something and send again.');
+  deliver(text, rev);
 });
 $('#close').addEventListener('click', function(){ $('#veil').classList.remove('on'); });
 $('#veil').addEventListener('click', function(e){ if(e.target===this) this.classList.remove('on'); });
