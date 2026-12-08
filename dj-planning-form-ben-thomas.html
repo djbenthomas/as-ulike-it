@@ -52,8 +52,20 @@ textarea.out{min-height:240px;font-family:ui-monospace,Menlo,monospace;font-size
 .pill{display:inline-block;background:var(--goldsoft);color:#6d5416;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:4px 9px;border-radius:99px}
 .status{font-size:13.5px;font-weight:600;margin-top:8px}.status.ok{color:var(--ok)}.status.bad{color:#a4491f}
 @media print{body{background:#fff;padding:0}.bar,.veil{display:none}.chip{border:1px solid #999}}
+
+  /* ---------- top phone bar (Benny, Dec 8 2026) ---------- */
+  .phonebar{position:fixed;top:0;left:0;right:0;z-index:60;
+    background:linear-gradient(180deg,#cf9c34,#b98a3e);color:#191207;text-align:center;
+    font-family:'Jost',sans-serif;font-size:15px;font-weight:600;letter-spacing:.05em;
+    line-height:40px;box-shadow:0 1px 0 rgba(0,0,0,.2)}
+  .phonebar a{color:#191207;text-decoration:none;display:block}
+  .phonebar strong{font-weight:800;letter-spacing:.04em}
+  nav{top:40px !important}
+  body{padding-top:40px;}
 </style></head>
 <body>
+<div class="phonebar"><a href="tel:6157066563">Call or Text <strong>615-706-6563</strong></a></div>
+
 <header><div class="wrap">
   <div class="brand">As You Like It Disc Jockey and Photo Booth</div>
   <h1>Ben Thomas</h1>
