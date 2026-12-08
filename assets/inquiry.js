@@ -9,8 +9,8 @@
   var ENDPOINT = 'https://formsubmit.co/ajax/djbenthomas@gmail.com';
   var MAILTO_TO = 'djbenthomas@gmail.com';
   var FALLBACK_SUBJECT = 'Booking inquiry — as-ulikeit.com';
-  var FALLBACK_SMS = 'sms:6615330100';
-  var PHONE_DISPLAY = '661-533-0100';
+  var FALLBACK_SMS = 'sms:6157066563';
+  var PHONE_DISPLAY = '615-706-6563';
   var TIMEOUT_MS = 9000;
   var SKIP = { _subject: 1, _template: 1, _captcha: 1, _honey: 1, _next: 1, _replyto: 1, _cc: 1 };
 

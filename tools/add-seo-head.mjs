@@ -22,7 +22,7 @@ const HOST = (argHost > -1 ? process.argv[argHost + 1]
   : 'https://as-ulikeit.com/').replace(/\/?$/, '/');
 
 const BRAND = 'As You Like It Disc Jockey and Photo Booth';
-const PHONE = '+1-661-533-0100';
+const PHONE = '+1-615-706-6563';
 const EMAIL = 'djbenthomas@gmail.com';
 const CITY = 'Hendersonville';
 

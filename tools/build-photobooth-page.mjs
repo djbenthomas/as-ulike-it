@@ -324,11 +324,11 @@ ${gallery}
       <p class="inq-note">We reply fast &mdash; usually within the hour. No spam, ever.</p>
     </form>
     <div class="contact-ctas">
-      <a class="btn btn-gold" href="sms:6615330100">📱 Text Us</a>
+      <a class="btn btn-gold" href="sms:6157066563">📱 Text Us</a>
       <a class="btn btn-white" href="mailto:djbenthomas@gmail.com?subject=Photo%20Booth%20Inquiry%20%E2%80%94%20AS%C2%B7U%C2%B7LIKE%C2%B7IT%20Entertainment">✉️ Email Us</a>
-      <a class="btn btn-ghost" href="tel:6615330100">Call</a>
+      <a class="btn btn-ghost" href="tel:6157066563">Call</a>
     </div>
-    <p class="contact-links"><a href="sms:6615330100">661-533-0100</a> &nbsp;&bull;&nbsp; <a href="mailto:djbenthomas@gmail.com">djbenthomas@gmail.com</a></p>
+    <p class="contact-links"><a href="sms:6157066563">615-706-6563</a> &nbsp;&bull;&nbsp; <a href="mailto:djbenthomas@gmail.com">djbenthomas@gmail.com</a></p>
   </div>
 </section>
 
@@ -336,7 +336,7 @@ ${gallery}
   <div class="co">AS·U·LIKE·IT Entertainment</div>
   <div style="margin: 8px 0 4px;">Wedding DJ &bull; MC &bull; Photo Booth &mdash; Serving Hendersonville &amp; all of Middle Tennessee</div>
   ${footerLinks}
-  <div><a href="https://as-ulikeit.com">as-ulikeit.com</a> &nbsp;&bull;&nbsp; <a href="sms:6615330100">661-533-0100</a> &nbsp;&bull;&nbsp; <a href="mailto:djbenthomas@gmail.com">djbenthomas@gmail.com</a></div>
+  <div><a href="https://as-ulikeit.com">as-ulikeit.com</a> &nbsp;&bull;&nbsp; <a href="sms:6157066563">615-706-6563</a> &nbsp;&bull;&nbsp; <a href="mailto:djbenthomas@gmail.com">djbenthomas@gmail.com</a></div>
 </footer>
 
 <script>
