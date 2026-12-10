@@ -547,7 +547,7 @@
     <p class="tagline">Starting at <strong>$950</strong> &mdash; DJ and MC personally by Ben. 15+ years, 900+ events. Ceremony sound, reception, and the whole day run by one person.</p>
     <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
       <a href="#book" class="btn" style="padding:13px 24px;border-radius:999px;background:var(--gold);color:#fff;text-decoration:none;font-weight:600">Check Ben&rsquo;s Availability</a>
-      <a href="#videos" style="padding:13px 24px;border-radius:999px;border:1px solid var(--gold);color:var(--ink);text-decoration:none">Watch wedding videos</a>
+      <a href="#videos" style="padding:13px 24px;border-radius:999px;border:1px solid rgba(232,213,174,.7);color:#fff;text-decoration:none">Watch wedding videos</a>
     </div>
   </div>
 </header>
@@ -572,6 +572,17 @@
   </div>
 </section>
 
+
+<section id="videos" class="videos" style="padding:56px 0 20px">
+  <div class="wrap">
+    <div class="text-center" style="text-align:center">
+      <div class="eyebrow">Watch Ben work</div>
+      <h2 class="serif" style="font-size:32px;margin:8px 0 6px">Wedding videos</h2>
+      <p style="color:var(--ink-soft);max-width:620px;margin:0 auto">Real receptions, real crowds &mdash; games, toasts and the moments that get everyone on the floor.</p>
+    </div>
+    <div class="video-grid" id="videoGrid"></div>
+  </div>
+</section>
 
 <section id="book" style="background:#2A2520;color:#fff;padding:56px 0 26px">
   <div class="wrap" style="max-width:820px">
@@ -673,8 +684,10 @@ var REVIEWS = [
 /* ---------- Featured carousel ---------- */
 var featured = document.getElementById('fq');
 var featuredWho = document.getElementById('fw');
+var HAS_FEATURED = !!(featured && featuredWho);
 var fIdx = 0;
 function showFeatured(i, animate) {
+  if (!HAS_FEATURED) return;
   var r = REVIEWS[i];
   featured.textContent = '"' + r.q + '"';
   featuredWho.innerHTML = '<strong>' + r.n + '</strong>' + (r.t ? ' &nbsp;•&nbsp; ' + r.t : '');
@@ -684,10 +697,13 @@ function showFeatured(i, animate) {
   if (animate !== false) { card.classList.remove('fade'); void card.offsetWidth; card.classList.add('fade'); }
 }
 function fMove(dir) { fIdx = (fIdx + dir + REVIEWS.length) % REVIEWS.length; showFeatured(fIdx); }
-document.getElementById('fPrev').addEventListener('click', function () { fMove(-1); });
-document.getElementById('fNext').addEventListener('click', function () { fMove(1); });
+var fPrevEl = document.getElementById('fPrev');
+var fNextEl = document.getElementById('fNext');
+if (fPrevEl) fPrevEl.addEventListener('click', function () { fMove(-1); });
+if (fNextEl) fNextEl.addEventListener('click', function () { fMove(1); });
 (function buildDots() {
   var wrap = document.getElementById('fDots');
+  if (!wrap) return;
   REVIEWS.forEach(function (_, i) {
     var d = document.createElement('button');
     d.className = 'f-dot' + (i === 0 ? ' active' : '');
@@ -696,11 +712,11 @@ document.getElementById('fNext').addEventListener('click', function () { fMove(1
     wrap.appendChild(d);
   });
 })();
-setInterval(function () { fMove(1); }, 8000);
+if (HAS_FEATURED) setInterval(function () { fMove(1); }, 8000);
 
 /* ---------- Reviews wall ---------- */
 var wall = document.getElementById('wall');
-REVIEWS.forEach(function (r) {
+(wall ? REVIEWS : []).forEach(function (r) {
   var c = document.createElement('div');
   c.className = 'tcard';
   c.innerHTML = '<div class="stars">★★★★★</div><div class="q">"' + r.q + '"</div>' +
@@ -715,7 +731,7 @@ var VIDEOS = [
   {id:"dzZVPSTRFP8", title:"Blindfold Handshake — Topanga Canyon Wedding, LA", channel:"Benny Thomas"}
 ];
 var videoGrid = document.getElementById('videoGrid');
-VIDEOS.forEach(function (v) {
+(videoGrid ? VIDEOS : []).forEach(function (v) {
   var card = document.createElement('a');
   card.className = 'vcard';
   card.href = 'https://www.youtube.com/watch?v=' + v.id;
@@ -746,7 +762,7 @@ var faqs = [
   ["Can we meet before booking?", "Absolutely. We'll chat about your event, music style, and timeline before you book — so you know exactly who's running your night."]
 ];
 var faqList = document.getElementById('faqList');
-faqs.forEach(function (f) {
+(faqList ? faqs : []).forEach(function (f) {
   var item = document.createElement('div');
   item.className = 'faq-item';
   item.innerHTML = '<button class="faq-q">' + f[0] + '<span class="plus">+</span></button>' +
