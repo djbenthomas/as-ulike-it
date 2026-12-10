@@ -601,6 +601,46 @@
   </div>
 </section>
 
+<section class="reviews" style="padding:64px 0 34px">
+  <div class="wrap">
+    <div style="text-align:center">
+      <div class="eyebrow">Reviews</div>
+      <h2 class="serif" style="font-size:32px;margin:8px 0 6px">What couples say about Ben</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="featured-wrap">
+      <div class="featured" id="featured">
+        <div class="big-quote">&ldquo;</div>
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="qtext" id="fq"></p>
+        <div class="who" id="fw"></div>
+      </div>
+      <div class="f-ctrl">
+        <button class="f-btn" id="fPrev" type="button" aria-label="Previous review">&lsaquo;</button>
+        <div class="f-dots" id="fDots"></div>
+        <button class="f-btn" id="fNext" type="button" aria-label="Next review">&rsaquo;</button>
+      </div>
+    </div>
+    <div class="wall-intro"><h3>15+ years of them</h3></div>
+    <div class="wall" id="wall"></div>
+    <div class="review-cta">
+      <p>Want to talk to a couple who booked him? Just ask &mdash; he&rsquo;ll connect you.</p>
+      <a href="#book" style="padding:13px 26px;border-radius:999px;background:var(--gold);color:#fff;text-decoration:none;font-weight:600">Check Ben&rsquo;s Availability</a>
+    </div>
+  </div>
+</section>
+
+<section class="faq" style="padding:64px 0">
+  <div class="wrap">
+    <div style="text-align:center">
+      <div class="eyebrow">Questions</div>
+      <h2 class="serif" style="font-size:32px;margin:8px 0 6px">Wedding DJ questions</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="faq-list" id="faqList"></div>
+  </div>
+</section>
+
 <section id="book" style="background:#2A2520;color:#fff;padding:56px 0 26px">
   <div class="wrap" style="max-width:820px">
     <div class="eyebrow" style="color:#C9A227">Check availability</div>
@@ -729,6 +769,7 @@ if (fNextEl) fNextEl.addEventListener('click', function () { fMove(1); });
     wrap.appendChild(d);
   });
 })();
+if (HAS_FEATURED) showFeatured(0, false);
 if (HAS_FEATURED) setInterval(function () { fMove(1); }, 8000);
 
 /* ---------- Reviews wall ---------- */
