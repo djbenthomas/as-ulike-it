@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Jed — Team DJ | As You Like It Disc Jockey and Photo Booth</title>
-<meta name="description" content="Jed is one of our team wedding DJs in Hendersonville, TN. Profile coming soon — ask about Jed when you check your date.">
+<meta name="description" content="Jed is one of our team wedding DJs with As You Like It Disc Jockey and Photo Booth in Hendersonville, TN — same gear, same show standard, lower team rate. Ask for Jed when you check your date.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -110,6 +110,16 @@
   .hero .stat-label { font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,.7); margin-top: 8px; }
   .hero .ctas { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
   .scroll-hint { position: absolute; bottom: 26px; left: 0; right: 0; text-align: center; color: rgba(255,255,255,.5); font-size: 12px; letter-spacing: 3px; text-transform: uppercase; }
+  /* ---------- Hero with photo ---------- */
+  .hero-split { display: grid; grid-template-columns: 1.02fr .98fr; gap: 48px; align-items: center; text-align: left; max-width: 1060px; }
+  .hero-copy .eyebrow, .hero-copy h1, .hero-copy .tagline { text-align: left; }
+  .hero-photo { margin: 0; border-radius: 18px; overflow: hidden; border: 1px solid rgba(232,213,174,.32); box-shadow: 0 26px 64px rgba(0,0,0,.5); }
+  .hero-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 45%; }
+  @media (max-width: 820px) {
+    .hero-split { grid-template-columns: 1fr; gap: 30px; text-align: center; }
+    .hero-copy .eyebrow, .hero-copy h1, .hero-copy .tagline { text-align: center; }
+    .hero-photo { max-width: 460px; margin: 0 auto; }
+  }
 
   /* ---------- Sections ---------- */
   section { padding: 90px 0; }
@@ -324,12 +334,12 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://as-ulikeit.com/dj-jed.html">
 <meta property="og:title" content="Jed — Team DJ | As You Like It Disc Jockey and Photo Booth">
-<meta property="og:description" content="Jed is one of our team wedding DJs in Hendersonville, TN. Profile coming soon — ask about Jed when you check your date.">
+<meta property="og:description" content="Jed is one of our team wedding DJs with As You Like It Disc Jockey and Photo Booth in Hendersonville, TN — same gear, same show standard, lower team rate. Ask for Jed when you check your date.">
 <meta property="og:image" content="https://as-ulikeit.com/assets/canva-hero.jpg">
 <meta property="og:image:alt" content="As You Like It Disc Jockey and Photo Booth — wedding DJ and photo booth in Hendersonville, TN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Jed — Team DJ | As You Like It Disc Jockey and Photo Booth">
-<meta name="twitter:description" content="Jed is one of our team wedding DJs in Hendersonville, TN. Profile coming soon — ask about Jed when you check your date.">
+<meta name="twitter:description" content="Jed is one of our team wedding DJs with As You Like It Disc Jockey and Photo Booth in Hendersonville, TN — same gear, same show standard, lower team rate. Ask for Jed when you check your date.">
 <meta name="twitter:image" content="https://as-ulikeit.com/assets/canva-hero.jpg">
 <script type="application/ld+json">
 {
@@ -540,19 +550,30 @@
   </div>
 </nav>
 
-<header class="hero" style="padding:64px 0 48px">
-  <div class="wrap">
-    <div class="eyebrow">Team DJ</div>
-    <h1>Jed</h1>
-    <p class="tagline">This page is not done yet.</p>
+<header class="hero" style="padding:76px 0 56px">
+  <div class="wrap hero-split">
+    <div class="hero-copy">
+      <div class="eyebrow">Team DJ</div>
+      <h1>Jed</h1>
+      <p class="tagline">One of our team wedding DJs &mdash; same gear, same show standard as every As You Like It DJ. Ask for Jed when you check your date.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px">
+        <a href="index.html#contact" style="padding:13px 24px;border-radius:999px;background:var(--gold);color:#fff;text-decoration:none;font-weight:600">Check Jed&rsquo;s Availability</a>
+        <a href="djs.html" style="padding:13px 24px;border-radius:999px;border:1px solid rgba(232,213,174,.7);color:#fff;text-decoration:none">See the whole team</a>
+      </div>
+    </div>
+    <figure class="hero-photo">
+      <img src="assets/jed-dj-1.jpg" alt="Jed behind the DJ booth at an event" width="1100" height="825" loading="eager">
+    </figure>
   </div>
 </header>
 <section class="services" style="padding:40px 0 8px">
   <div class="wrap" style="max-width:720px">
-    <p style="color:var(--ink-soft)">We&rsquo;re still building Jed&rsquo;s profile &mdash; bio, photos and the rooms they run best will land here soon. If you want Jed on your date, say so when you check availability and we&rsquo;ll tell you straight.</p>
+    <p style="color:var(--ink-soft)">That&rsquo;s Jed behind the booth. He runs the same rig and the same show standard as Ben, and he&rsquo;s the DJ we put on a date when Ben is already booked &mdash; or when you want the lower team rate.</p>
+    <p style="color:var(--ink-soft)">His full bio is still being written, so we&rsquo;ll keep this short and honest: if you want Jed on your date, say so when you check availability and we&rsquo;ll tell you straight whether he&rsquo;s open.</p>
     <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px">
       <a href="djs.html" style="padding:12px 20px;border-radius:999px;background:var(--gold);color:#fff;text-decoration:none">Back to our DJs</a>
       <a href="index.html#contact" style="padding:12px 20px;border-radius:999px;border:1px solid var(--gold);color:var(--ink);text-decoration:none">Check your date</a>
+      <a href="pricing.html" style="padding:12px 20px;border-radius:999px;border:1px solid var(--gold-soft);color:var(--ink);text-decoration:none">Pricing</a>
     </div>
   </div>
 </section>
